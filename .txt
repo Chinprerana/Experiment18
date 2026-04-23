@@ -1,0 +1,70 @@
+Got it — here are clear, start-to-finish steps with only what you need to type (perfect for lab + exam).
+
+✅ Experiment 18: Docker Image Push to Docker Hub (Step-by-Step)
+🔹 Step 0: Check Docker Installation
+docker --version
+🔹 Step 1: Create a Simple Docker Image
+
+Create a file named Dockerfile:
+
+FROM nginx
+COPY . /usr/share/nginx/html
+
+Build the image:
+
+docker build -t my-docker-app .
+
+Check:
+
+docker images
+🔹 Step 2: Login to Docker Hub
+docker login
+
+Enter:
+
+Username
+Password
+
+Expected:
+
+Login Succeeded
+🔹 Step 3: Tag the Image
+
+Format:
+
+docker tag my-docker-app username/my-docker-app:1.0
+
+Example:
+
+docker tag my-docker-app devopsdemo/my-docker-app:1.0
+
+Verify:
+
+docker images
+🔹 Step 4: Push Image to Docker Hub
+docker push username/my-docker-app:1.0
+
+Example:
+
+docker push devopsdemo/my-docker-app:1.0
+
+Wait until upload completes.
+
+🔹 Step 5: Verify on Docker Hub
+Open Docker Hub
+Go to Repositories
+Check your image
+🔹 Step 6: Remove Local Image
+docker rmi devopsdemo/my-docker-app:1.0
+🔹 Step 7: Pull Image from Docker Hub
+docker pull devopsdemo/my-docker-app:1.0
+
+Check:
+
+docker images
+🔹 Step 8: Run Container
+docker run -d -p 8080:80 devopsdemo/my-docker-app:1.0
+
+Open browser:
+
+http://localhost:8080
